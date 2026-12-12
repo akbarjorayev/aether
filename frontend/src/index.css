@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Aether's brand: a calm, precise instrument for looking at your own airwaves.
+  Surfaces are plain white and #222 with neutral greys. Navy is the accent only: primary actions, the active
+  page, focus, icon tiles and charts. Hairlines instead of shadows; soft, generous corners that follow hierarchy.
+*/
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  /* Addresses and passwords only: characters that must line up or be copied exactly. */
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.2;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.05;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px; /* controls and boxes inside cards: buttons, inputs, stats, icon tiles */
+  --radius-xl: 20px; /* panels: cards */
+  --radius-2xl: 28px; /* floating layers: dialogs, sheets, toasts */
+
+  --color-navy: var(--navy);
+  --color-good: var(--good);
+  --color-fair: var(--fair);
+  --color-poor: var(--poor);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+:root {
+  --navy: #1f3a7a;
+  --background: #ffffff;
+  --foreground: #222222;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #222222;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --accent: #edf1fa; /* navy at its lightest: hover, active page, icon tiles */
+  --accent-foreground: var(--navy);
+  --destructive: #c2362f;
+  --border: #e8e8e8;
+  --input: #dddddd;
+  --ring: var(--navy);
+  --good: #1f7a5a;
+  --fair: #9a6412;
+  --poor: #c2362f;
+  --chart-1: var(--navy);
+  --chart-2: #4c6fc4;
+  --chart-3: #8fa8f0;
+  --chart-4: #8a8a8a;
+  --chart-5: #c9d3ec;
+}
+
+/* Dark mode is a neutral #222. Navy lifts a few shades so it still reads on it. */
+.dark {
+  --navy: #9db2ee;
+  --background: #222222;
+  --foreground: #f2f2f2;
+  --card: #2a2a2a;
+  --card-foreground: #f2f2f2;
+  --popover: #2c2c2c;
+  --popover-foreground: #f2f2f2;
+  --primary: #3d5db0;
+  --primary-foreground: #ffffff;
+  --secondary: #333333;
+  --secondary-foreground: #f2f2f2;
+  --muted: #303030;
+  --muted-foreground: #a3a3a3;
+  --accent: #2b3550; /* navy, deep: hover, active page, icon tiles */
+  --accent-foreground: var(--navy);
+  --destructive: #f0716a;
+  --border: #383838;
+  --input: #404040;
+  --ring: #6f8bd8;
+  --good: #4fc59a;
+  --fair: #e5b454;
+  --poor: #f0716a;
+  --chart-1: var(--navy);
+  --chart-2: #6f8bd8;
+  --chart-3: #c9d5fa;
+  --chart-4: #8a8a8a;
+  --chart-5: #3d5db0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Dialogs and sheets lock page scroll, which hides the scrollbar; keeping its gutter stops the page from
+       jumping sideways every time one opens or closes. */
+    scrollbar-gutter: stable;
+  }
+  /* Slim, theme-coloured native scrollbars wherever the browser draws its own. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 40%, transparent) transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Numbers change every few seconds here; fixed-width figures stop them from jittering. */
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--navy) 28%, transparent);
+  }
+}
+
+/* The signature: three arcs leaving a point, filling in turn while something loads. */
+@keyframes aether-arc {
+  0%, 100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+
+@layer components {
+  .aether-arcs-loading .aether-arc {
+    animation: aether-arc 1.2s ease-in-out infinite;
+  }
+  .aether-arcs-loading .aether-arc:nth-of-type(2) { animation-delay: 0.15s; }
+  .aether-arcs-loading .aether-arc:nth-of-type(3) { animation-delay: 0.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aether-arcs-loading .aether-arc { animation: none; opacity: 1; }
+  }
+}

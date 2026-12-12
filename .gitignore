@@ -1,0 +1,14 @@
+__pycache__/
+# Your own network's data: traffic history, device names and MAC addresses
+data/
+*.sqlite3*
+# Device lists saved with the Export button
+aether-devices-*.json
+.env
+.env.*
+*.log
+.claude/settings.local.json
+frontend/node_modules/
+.pytest_cache/
+.superpowers/
+.github/instructions/

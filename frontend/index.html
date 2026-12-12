@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- This page shows your network and saved Wi-Fi passwords: never index, cache, preview or leak its address. -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- The title stays generic: tab titles end up in browser history and synced devices. -->
+    <title>Aether</title>
+    <!--
+      Pick the theme before the first paint, so a dark-mode user never sees a white flash while the app loads.
+      Mirrors next-themes: stored "light"/"dark" wins; "system" or nothing follows the OS setting.
+      The server allows this inline script by its hash (aether/server/security.py); any change here is picked up on
+      the next start.
+    -->
+    <style>
+      html { background: #fff; }
+      @media (prefers-color-scheme: dark) { html { background: #222; } }
+      html.dark { background: #222; color-scheme: dark; }
+      html.light { background: #fff; color-scheme: light; }
+    </style>
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch (blocked) {
+          // Storage can be disabled; the prefers-color-scheme CSS above still keeps dark users dark.
+        }
+        var dark = stored === "dark" || (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.add(dark ? "dark" : "light");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
